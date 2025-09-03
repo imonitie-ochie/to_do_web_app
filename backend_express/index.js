@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const connectDB = require("./config/database");
 const userRoutes = require("./routes/userRoutes");
+const todo_Routes = require("./routes/todo_Routes")
 
 // Load environment variables
 dotenv.config();
@@ -17,6 +18,7 @@ connectDB();
 
 // User routes
 app.use("/user", userRoutes);
+app.use("/todo",todo_Routes)
 
 // Route
 app.get("/", (req, res) => {

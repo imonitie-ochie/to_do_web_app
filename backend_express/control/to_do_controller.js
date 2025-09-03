@@ -22,17 +22,16 @@ exports.addTodo = async (req, res) => {
 
 
 }
-exports.GetTodo = async (req,res) => {
 
-try{
-    const {content} = await todoSchema.find()
-    res.json(content);
+exports.GetTodo = async (req, res) => {
+  try {
+    const todos = await todoSchema.find();  
+    res.json(todos);                        
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
 
-}catch(error){
-    res.status(500).json({message:error.message})
-}
-
-}
 
 exports.deleteTodo = async (req,res) => {
     try{
