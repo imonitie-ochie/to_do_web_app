@@ -26,7 +26,8 @@ exports.addTodo = async (req, res) => {
 exports.GetTodo = async (req, res) => {
   try {
     const todos = await todoSchema.find();  
-    res.json(todos);                        
+    res.json(todos);
+    res.status(200).json({message:"succ gotten data "})
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
