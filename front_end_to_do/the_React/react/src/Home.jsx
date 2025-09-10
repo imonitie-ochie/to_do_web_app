@@ -1,58 +1,79 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getTodos, addTodo, deleteTodo } from "./api/todo_api";
 
 export default function Home({ user, onLogout }) {
   const [todos, setTodos] = useState([]);
-  const [inputValue, setInputValue] = useState("");
+  const [newTodo, setNewTodo] = useState("");
 
-  const addTodo = () => {
-    if (inputValue.trim()) {
-      setTodos([...todos, { id: Date.now(), text: inputValue, completed: false }]);
-      setInputValue("");
+  useEffect(() => {
+    const fetchTodos = async () => {
+      try {
+        const data = await getTodos();
+        setTodos(data);
+      } catch (err) {
+        console.error("Error fetching todos:", err);
+      }
+    };
+     console.log(setTodos)
+    fetchTodos();
+  }, [todos]);
+
+  const handleAddTodo = async () => {
+  if (!newTodo || newTodo.trim() === "") return;
+  try {
+    const created = await addTodo(newTodo);
+
+    // Ensure it has _id (backend should send it)
+    if (!created._id) created._id = Date.now().toString();
+
+    setTodos((prev) => [...prev, created]);
+    setNewTodo("");
+  } catch (err) {
+    console.error("Error adding todo:", err);
+  }
+};
+
+
+  
+
+  const handleDeleteTodo = async (id) => {
+    try {
+      await deleteTodo(id);
+      setTodos((prev) => prev.filter((t) => t._id !== id));
+    } catch (err) {
+      console.error("Error deleting todo:", err);
     }
   };
 
-  const toggleTodo = (id) =>
-    setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-    );
-
-  const deleteTodo = (id) =>
-    setTodos((prev) => prev.filter((todo) => todo.id !== id));
-
   return (
     <div className="container">
-      <h1 className="title">Welcome, {user.name}</h1>
-      <p className="user-info">Logged in as: {user.email}</p>
+      <h1 className="title">Welcome, {user?.name}</h1>
+      <p className="user-info">Logged in as: {user?.email}</p>
       <button onClick={onLogout} className="delete-button">Logout</button>
 
       <div className="input-container">
         <input
           type="text"
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
+          value={newTodo}
+          onChange={(e) => setNewTodo(e.target.value)}
           className="todo-input"
           placeholder="Add a new todo..."
         />
-        <button onClick={addTodo} className="add-button">Add</button>
+        <button onClick={handleAddTodo} className="add-button">Add</button>
       </div>
 
       <ul className="todo-list">
         {todos.map((todo) => (
-          <li key={todo.id} className="todo-item">
+          <li key={todo._id} className="todo-item">
             <div className="todo-content">
-              <input
-                type="checkbox"
-                checked={todo.completed}
-                onChange={() => toggleTodo(todo.id)}
-                className="todo-checkbox"
-              />
               <span className={todo.completed ? "completed" : ""}>
-                {todo.text}
+                {todo.content}
               </span>
             </div>
-            <button onClick={() => deleteTodo(todo.id)} className="delete-button">
+            <button
+              onClick={() => handleDeleteTodo(todo._id)}
+              className="delete-button"
+            >
               Delete
             </button>
           </li>

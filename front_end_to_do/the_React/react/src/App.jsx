@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Login from "./Login";
-import Register from "./Register";
-import Home from "./Home";
 import "./App.css";
+
+import Login from "./login/Login";
+import Register from "./login/Register";
+import Home from "./Home";
+
 
 const App = () => {
   const [user, setUser] = useState(null);
 
   return (
-  
+    
       <Routes>
         {/* Home (only when logged in) */}
         <Route
@@ -34,8 +36,10 @@ const App = () => {
           path="/register"
           element={<Register onSwitch={() => {}} onRegister={setUser} />}
         />
+
+       
       </Routes>
-   
+    
   );
 };
 

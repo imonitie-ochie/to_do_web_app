@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/database");
 const userRoutes = require("./routes/userRoutes");
 const todo_Routes = require("./routes/todo_Routes")
+const cors = require("cors")
 
 // Load environment variables
 dotenv.config();
@@ -12,6 +13,15 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+
+app.use(cors(
+  {
+    origin: 'http://localhost:5173', 
+  methods: ['GET', 'POST', 'DELETE'], 
+  allowedHeaders: ['Content-Type'],
+  }
+))
+
 
 // Connect to MongoDB
 connectDB();
