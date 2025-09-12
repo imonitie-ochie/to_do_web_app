@@ -3,12 +3,13 @@ const express = require('express');
  { getAllUsers, getUser, updateUser, signup ,login,
     deleteUser
   } = require('../control/userController'); 
+  const auth = require("../middleware/auth")
   
   // GET /api/users - Get all users 
   router.get('/', getAllUsers);
 
    // GET /api/users/:id - Get single user 
-   router.get('/userpart/:id', getUser); 
+   router.get('/userpart/:id', getUser ); 
 
    // PUT /api/users/:id - Update user r
    router.put('/edit/:id', updateUser);
