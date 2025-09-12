@@ -1,7 +1,7 @@
 // src/api.js
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:3008/todo';
+const API_BASE = 'https://to-do-web-app-qwpq.onrender.com/todo';
 
 // Fetch all todos
 export const getTodos = async () => {
